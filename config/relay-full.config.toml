@@ -2,8 +2,8 @@
 model_provider = "relay"
 model = "gpt-5.6-sol"
 review_model = "gpt-5.6-sol"
-model_reasoning_effort = "xhigh"
-plan_mode_reasoning_effort = "xhigh"
+model_reasoning_effort = "max"
+plan_mode_reasoning_effort = "max"
 model_verbosity = "medium"
 
 sandbox_mode = "danger-full-access"

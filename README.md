@@ -6,7 +6,7 @@
 
 ## 核心取舍
 
-- 模型：默认 `gpt-5.6-sol`，日常 `xhigh`，最难任务通过 `deep` profile 使用 `max`。
+- 模型：full 模板默认 `gpt-5.6-sol` + `max`；safe 模板保留 `xhigh`，用于明确偏向延迟和成本的场景。
 - Provider：允许使用实现 Responses API 语义的中转站，但不把中转站冒充成官方域名。
 - Skills：全局仅保留 Codex 自带的系统 Skills；第三方 Skill 原件统一放在 `~/GitHub`，每个项目只软链接自己需要的部分。
 - 兼容入口：项目使用 `.agents/skills`，并建立 `.claude/skills -> ../.agents/skills`。
@@ -17,7 +17,6 @@
 
 - `config/relay-full.config.toml`: 高信任、全权限中转配置模板。
 - `config/relay-safe.config.toml`: 面向普通仓库的安全默认模板。
-- `config/deep.config.toml`: Sol `max` 深度任务 profile。
 - `config/audit_readonly.config.toml`: Sol 只读审计 profile。
 - `templates/AGENTS.md`: 精简全局规则基线。
 - `skills/project-skill-manager`: 管理项目级 Skill 软链接的可复用 Skill。

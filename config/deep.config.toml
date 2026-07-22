@@ -1,7 +1,0 @@
-# Save as $CODEX_HOME/deep.config.toml and run with: codex --profile deep
-model = "gpt-5.6-sol"
-model_reasoning_effort = "max"
-plan_mode_reasoning_effort = "xhigh"
-model_reasoning_summary = "auto"
-model_verbosity = "medium"
-tool_output_token_limit = 16000

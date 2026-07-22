@@ -93,6 +93,20 @@ else
   fail "gpt-5.6-sol is not the default model"
 fi
 
+if rg -q '^model_provider = "relay"$' "${codex_home}/config.toml" &&
+  rg -q '^\[model_providers\.relay\]$' "${codex_home}/config.toml"; then
+  pass "third-party provider is labeled as a relay"
+else
+  fail "third-party provider is mislabeled or missing"
+fi
+
+if rg -q '^model_reasoning_effort = "max"$' "${codex_home}/config.toml" &&
+  rg -q '^plan_mode_reasoning_effort = "max"$' "${codex_home}/config.toml"; then
+  pass "normal and plan reasoning use max effort"
+else
+  fail "normal or plan reasoning is below max effort"
+fi
+
 codex doctor >/dev/null
 pass "codex doctor"
 
