@@ -1,0 +1,22 @@
+# Recommended default for normal local repositories.
+model_provider = "relay"
+model = "gpt-5.6-sol"
+review_model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+plan_mode_reasoning_effort = "xhigh"
+model_verbosity = "medium"
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = true
+
+[model_providers.relay]
+name = "Responses-compatible relay"
+base_url = "https://YOUR_RELAY.example/v1"
+wire_api = "responses"
+requires_openai_auth = true
+
+[agents]
+max_concurrent_threads_per_session = 16

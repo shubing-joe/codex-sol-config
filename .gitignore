@@ -1,0 +1,11 @@
+.env
+.env.*
+auth.json
+config.local.toml
+*.backup
+*.bak
+*.swp
+state*.sqlite*
+history.jsonl
+logs/
+backups/

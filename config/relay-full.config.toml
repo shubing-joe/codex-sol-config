@@ -1,0 +1,19 @@
+# High-trust template. Use only in an externally isolated or disposable environment.
+model_provider = "relay"
+model = "gpt-5.6-sol"
+review_model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+plan_mode_reasoning_effort = "xhigh"
+model_verbosity = "medium"
+
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
+
+[model_providers.relay]
+name = "Responses-compatible relay"
+base_url = "https://YOUR_RELAY.example/v1"
+wire_api = "responses"
+requires_openai_auth = true
+
+[agents]
+max_concurrent_threads_per_session = 16
