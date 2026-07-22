@@ -21,6 +21,7 @@
 - `config/audit_readonly.config.toml`: Sol 只读审计 profile。
 - `templates/AGENTS.md`: 精简全局规则基线。
 - `skills/project-skill-manager`: 管理项目级 Skill 软链接的可复用 Skill。
+- `EFFICIENCY.md`: 以旗舰模型为核心的瓶颈判断、保留边界和验收指标。
 - `SKILLS.md`: Skill 分类和保留策略。
 - `MIGRATION.md`: 从全局安装和总框架迁移的步骤。
 - `scripts/audit.sh`: 本机和项目配置检查。
