@@ -9,3 +9,5 @@ state*.sqlite*
 history.jsonl
 logs/
 backups/
+.agents/skills/
+.claude/skills

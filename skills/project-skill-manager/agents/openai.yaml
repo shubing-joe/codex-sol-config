@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Skill Manager"
+  short_description: "Manage project-only Skills with central symlinked sources"
+  default_prompt: "Use $project-skill-manager to link the Skills this project needs from ~/GitHub."

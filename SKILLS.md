@@ -1,50 +1,47 @@
-# Skills Classification
+# Skills Policy
 
-## Always Available
+## Discovery Budget
 
-Keep this group small and task-scoped:
+Codex injects Skill names, descriptions and paths into the initial context. The official documentation says this catalog is budgeted, and large catalogs may have descriptions shortened or omitted. Keep discovery narrow even though full `SKILL.md` bodies load only after a Skill triggers.
 
-- Codex-managed system skills: OpenAI docs, image generation, skill/plugin creation and installation.
-- Development: ChatGPT Apps, CI diagnosis, notebooks, browser verification, security review, worktrees and deployment.
-- Documents and data: PDF, spreadsheet and screenshot workflows.
-- Relay-specific image generation when the relay is part of the local toolchain.
+## Global Roots
 
-## Selected External Skills
+- Keep Codex-managed system Skills in `${CODEX_HOME:-$HOME/.codex}/skills/.system`.
+- Keep `$HOME/.agents/skills` empty.
+- Do not place user or third-party Skills directly under `${CODEX_HOME:-$HOME/.codex}/skills`.
+- Do not globally enable OMO, Superpowers or another umbrella framework.
 
-These three focused workflows are installed from `KKKKhazix/khazix-skills` at
-commit `2b4a645cfdc894156ae347d897723562f719ce95`:
+## Source Library
 
-- `aihot`: current Chinese AI news through a public read-only API.
-- `neat-freak`: explicit knowledge and governance closeout; it does not authorize deletion on its own.
-- `hv-analysis`: longitudinal and cross-sectional research with optional PDF generation.
+Clone original repositories once under `~/GitHub`:
 
-Keep their dependencies lazy. For example, install the PDF renderer used by
-`hv-analysis` only when a report task actually needs it.
+```text
+~/GitHub/khazix-skills
+~/GitHub/taste-skill
+~/GitHub/anthropic-skills
+~/GitHub/impeccable
+```
 
-## Domain Skills
+Inspect third-party instructions and scripts before use. Track upstream `main` for fast updates, or pin a commit when reproducibility matters more than immediacy.
 
-Keep domain workflows only when they are used across multiple repositories; otherwise place them in the owning repository's `.agents/skills` directory:
+## Project Discovery
 
-- Market and trading workflows.
-- OCR and EPUB publishing workflows.
-- Reading, research and learning workflows.
-- Game save recovery or other product-specific operations.
+Expose only the Skills needed by one project:
 
-## Design Skills
+```text
+<project>/.agents/skills/neat-freak -> ~/GitHub/khazix-skills/neat-freak
+<project>/.claude/skills             -> ../.agents/skills
+```
 
-Prefer one general frontend/design workflow plus explicitly selected specialist skills. Avoid enabling multiple broad skills that all claim every UI task. Style-specific skills belong in the repository that uses that style.
+Use `skills/project-skill-manager/scripts/project-skills.sh` to create, list, audit and remove these links. Absolute links are machine-local and should not be committed.
 
-## Optional Plugins
+## Recommended Selection
 
-Plugins are appropriate when they package a proven workflow, assets or external integration. A plugin with no always-on hooks has lower baseline cost than a framework that injects rules and runs commands during every lifecycle event.
+- General projects: start with no third-party Skills.
+- Current AI information: `aihot`.
+- Documentation and configuration reconciliation: `neat-freak`.
+- Deep product, company or concept research: `hv-analysis`.
+- Frontend projects: select one main design workflow plus specific quality gates. Avoid installing every overlapping style Skill.
+- Domain workflows: keep them only in the repository that owns the domain.
 
-## Removed Frameworks
-
-- OMO/LazyCodex: removes its always-on developer rules, hook bundle, workflow skills, telemetry/bootstrap behavior and custom agents.
-- Superpowers: removes mandatory meta-workflows and global conversation triggers.
-- Local parallel-agent frameworks: native Codex multi-agent support replaces the generic orchestration layer.
-- Duplicate user copies of Codex system skills.
-
-Removal means "not discoverable at runtime". Keep a dated local backup until the clean configuration has passed real tasks.
-
-Machine-local authentication, trust lists, marketplace sources and terminal integration hooks are outside this public registry.
+Dependencies remain lazy. Install a renderer, browser integration or MCP server only when a real task needs it.

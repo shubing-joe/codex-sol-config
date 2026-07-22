@@ -1,50 +1,47 @@
-# Migration From Workflow Frameworks
+# Migration To Project-Only Skills
 
-This migration keeps the active model provider and authentication unchanged. It removes runtime orchestration layers around Codex.
+This migration keeps the active model provider and authentication unchanged. It removes global user Skill discovery and always-on workflow frameworks.
 
-## 1. Back Up
+## 1. Inventory
 
-Create a dated directory outside all skill discovery roots and preserve:
+Inspect before changing anything:
 
-- `config.toml`
-- global `AGENTS.md`
-- hooks and custom agent files
-- user skills that will leave discovery
+```bash
+find "${CODEX_HOME:-$HOME/.codex}/skills" -mindepth 1 -maxdepth 1 -print
+find "$HOME/.agents/skills" -mindepth 1 -maxdepth 1 -print
+codex plugin list
+codex mcp list
+```
 
-Never publish `auth.json`, local history, private paths, trust lists or provider credentials.
+Separate Codex-managed `.system` Skills, upstream Skills, custom Skills and disposable framework residue.
 
-## 2. Remove OMO
+## 2. Preserve Sources
 
-Use Codex's plugin manager first:
+Clone known upstream repositories under `~/GitHub`. Move custom Skills that still matter into a named source repository or a non-discovered archive. Never publish authentication, local history, trust lists or provider credentials.
+
+## 3. Remove Frameworks
+
+Use the plugin manager for registered plugins:
 
 ```bash
 codex plugin remove omo@sisyphuslabs --json
 codex plugin marketplace remove sisyphuslabs --json
 ```
 
-Then remove stale OMO hook trust entries and custom agent registrations from `config.toml`. Move leftover plugin cache and agent files into the dated backup.
+Remove side-loaded Superpowers discovery links and stale registered worktrees only after inspecting their status and receiving authorization for uncommitted changes. Remove obsolete hook and custom-agent registrations from active configuration.
 
-## 3. Remove Superpowers
+## 4. Link Project Skills
 
-Superpowers may be side-loaded instead of installed as a plugin. Remove its skill-discovery symlink and move the source checkout and mandatory `using-superpowers` skill into the backup.
-
-Do not run `codex plugin remove superpowers` unless `codex plugin list` actually reports it as installed.
-
-## 4. Deduplicate Skills
-
-Retain the Codex-managed copies of system skills. Remove user copies with the same name. Keep task-specific skills and move product-specific workflows into their owning repositories when practical.
-
-Install the selected Khazix workflows from one pinned upstream commit:
+Run the bundled manager from this repository:
 
 ```bash
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo KKKKhazix/khazix-skills \
-  --ref 2b4a645cfdc894156ae347d897723562f719ce95 \
-  --path aihot neat-freak hv-analysis \
-  --method git
+bash skills/project-skill-manager/scripts/project-skills.sh link \
+  ~/GitHub/khazix-skills/neat-freak neat-freak /path/to/project
 ```
 
-The installer refuses to overwrite an existing directory. Move any previous copy into the dated backup first, then restart Codex after installation.
+It creates both `.agents/skills` and `.claude/skills -> ../.agents/skills`. Repeat only for Skills the project actually uses.
+
+After every needed Skill has a valid project link, move old global user copies out of discovery. Keep `${CODEX_HOME:-$HOME/.codex}/skills/.system` intact.
 
 ## 5. Verify
 
@@ -52,7 +49,7 @@ The installer refuses to overwrite an existing directory. Move any previous copy
 codex doctor
 codex plugin list
 codex mcp list
-bash scripts/audit.sh
+bash scripts/audit.sh /path/to/project
 ```
 
-The lean baseline has no MCP servers, so `codex mcp list` should report none. Finally run a new ephemeral session. It must complete without OMO, CodeGraph, Ultrawork or Superpowers startup output.
+Finally start a new session. The active session may still display the Skill catalog captured at startup.
