@@ -26,6 +26,16 @@ Keep Skill source repositories in `~/GitHub`. Expose only the Skills a project n
 5. Run `scripts/project-skills.sh audit [project-dir]`.
 6. Start a fresh agent session when validating discovery; the current session may retain its initial Skill catalog.
 
+If the bundled script is unavailable, perform the same operation directly:
+
+1. Resolve the source and project to absolute paths.
+2. Refuse the link unless `<source>/SKILL.md` exists.
+3. Create `<project>/.agents/skills` and `<project>/.claude`.
+4. Create `<project>/.claude/skills -> ../.agents/skills` only when that path is absent or already has the expected target.
+5. Create `<project>/.agents/skills/<name> -> <source>` only when the destination is absent or already points to the same source.
+6. Refuse to overwrite or delete a real directory. Report conflicts for the user to classify.
+7. Audit every project Skill link for a reachable `SKILL.md`, then confirm both global user discovery roots are empty.
+
 Example:
 
 ```bash
